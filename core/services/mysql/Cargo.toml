@@ -34,7 +34,7 @@ all-features = true
 mea = { workspace = true }
 opendal-core = { path = "../../core", version = "0.58.0", default-features = false }
 serde = { workspace = true, features = ["derive"] }
-sqlx = { version = "0.8.0", features = ["runtime-tokio-rustls", "mysql"] }
+sqlx = { version = "0.8.0", features = ["runtime-tokio", "tls-rustls-aws-lc-rs", "mysql"] }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
