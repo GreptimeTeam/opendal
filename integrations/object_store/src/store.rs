@@ -634,7 +634,7 @@ impl ObjectStore for OpendalStore {
         let this = self.clone();
 
         let fut = async move {
-            let list_with_start_after = this.inner.info().capability().list_with_start_after;
+            let list_with_start_after = this.info.capability().list_with_start_after();
             let mut fut = this.inner.lister_with(&path).recursive(true);
 
             // Use native start_after support if possible.
@@ -1044,6 +1044,10 @@ mod tests {
 
             fn capability(&self) -> opendal::Capability {
                 self.srv.capability()
+            }
+
+            fn hints(&self) -> opendal::Hints {
+                self.srv.hints()
             }
 
             async fn create_dir(

@@ -77,20 +77,17 @@ impl Builder for ObjectStoreBuilder {
         Ok(ObjectStoreService {
             store,
             info: ServiceInfo::new(OBJECT_STORE_SCHEME, "/", "object_store"),
-            capability: Capability {
-                stat: true,
-                stat_with_if_match: true,
-                stat_with_if_unmodified_since: true,
-                read: true,
-                read_with_suffix: true,
-                write: true,
-                delete: true,
-                list: true,
-                list_with_limit: true,
-                list_with_start_after: true,
-                delete_with_version: false,
-                ..Default::default()
-            },
+            capability: Capability::new()
+                .with_stat(true)
+                .with_stat_with_if_match(true)
+                .with_stat_with_if_unmodified_since(true)
+                .with_read(true)
+                .with_read_with_suffix(true)
+                .with_write(true)
+                .with_write_can_empty(true)
+                .with_delete(true)
+                .with_list(true)
+                .with_list_with_start_after(true),
         })
     }
 }
@@ -123,6 +120,10 @@ impl Service for ObjectStoreService {
 
     fn capability(&self) -> Capability {
         self.capability
+    }
+
+    fn hints(&self) -> Hints {
+        Hints::new()
     }
 
     async fn create_dir(
@@ -233,11 +234,11 @@ mod tests {
         assert_eq!(info.root(), "/".into());
 
         let cap = backend.capability();
-        assert!(cap.stat);
-        assert!(cap.read);
-        assert!(cap.write);
-        assert!(cap.delete);
-        assert!(cap.list);
+        assert!(cap.stat());
+        assert!(cap.read());
+        assert!(cap.write());
+        assert!(cap.delete());
+        assert!(cap.list());
     }
 
     #[tokio::test]

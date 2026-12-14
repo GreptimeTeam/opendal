@@ -24,10 +24,12 @@ edition = "2024"
 homepage = "https://opendal.apache.org/"
 license = "Apache-2.0"
 repository = "https://github.com/apache/opendal"
-rust-version = "1.91"
+rust-version = "1.95"
 version = "0.58.0"
 
 [features]
+default = ["reqsign-rustcrypto"]
+reqsign-rustcrypto = ["opendal/reqsign-rustcrypto"]
 send_wrapper = ["dep:send_wrapper"]
 services-s3 = ["opendal/services-s3", "object_store/aws"]
 
@@ -43,7 +45,7 @@ chrono = { version = "0.4.42", features = ["std", "clock"] }
 futures = "0.3"
 mea = "0.6"
 object_store = "0.13.1"
-opendal = { version = "0.59.2", default-features = false }
+opendal = { version = "0.60", default-features = false, features = ["auto-simulate"] }
 pin-project = "1.1"
 send_wrapper = { version = "0.6", features = ["futures"], optional = true }
 tokio = { version = "1", default-features = false }
@@ -52,7 +54,7 @@ tokio = { version = "1", default-features = false }
 anyhow = "1.0.86"
 datafusion = "54.0.0"
 libtest-mimic = "0.8.1"
-opendal = { version = "0.59.2", features = [
+opendal = { version = "0.60", features = [
   "services-fs",
   "services-memory",
   "services-s3",
